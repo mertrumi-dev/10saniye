@@ -1,69 +1,52 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+// Server Component: burada state/klavye yok, sadece statik iskelet.
+// İnteraktif kısım <Game /> içinde (client component).
+
+import Game from "@/components/Game";
+import { RULES } from "@/lib/rules";
+
+const sec = (ms: number) => (ms / 1000).toFixed(2);
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
+    <main className="page">
+      <header className="nav">
+        <a className="logo" href="https://kodveotesi.com.tr">
+          <span className="logo__kod">kod</span>
+          <span className="logo__ve">ve</span>
+          <span className="logo__otesi">ötesi</span>
+        </a>
+        <span className="nav__slash">/</span>
+        <span className="nav__app">10saniye</span>
+        <a className="nav__link" href="https://kodveotesi.com.tr">
+          ana site ↗
+        </a>
+      </header>
+
+      <section className="hero">
+        <div className="hero__copy">
+          <span className="chip">
+            <i /> Kod ve Ötesi · mini oyun
+          </span>
+
+          <h1 className="title">
+            <span className="title__num">10</span>
+            <span className="title__word">saniye</span>
           </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="lead">
+            Sayaç sıfırdan akar. Sen onu <em>tam</em> {sec(RULES.targetMs)}&apos;da durdurursun.
+            Kolay mı? Salise salise.
           </p>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+
+        <Game />
+
+      </section>
+
+      <footer className="foot">
+        <span>36.8969° K, 30.7133° D</span>
+        <span>Antalya Bilim Üniversitesi</span>
+      </footer>
+    </main>
   );
 }
