@@ -376,10 +376,15 @@ a {
   color: var(--sun-2);
   animation: rise 0.6s 0.08s var(--ease) both;
 }
-.game[data-verdict="perfect"] .verdict__title {
-  color: var(--sea);
+/* #kanatlandırır — Red Bull sponsorluğu: kırmızıdan sarıya gradyan */
+.game[data-verdict="perfect"] .verdict__title,
+.game[data-verdict="legend"] .verdict__title {
+  padding: 0 0.12em; /* italik son harf gradyanın dışına taşmasın */
+  background: linear-gradient(90deg, #db0a40 0%, #ff5a1f 50%, #ffcc00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-.game[data-verdict="legend"] .verdict__title,
 .game[data-verdict="sharp"] .verdict__title {
   color: var(--mint);
 }

@@ -41,8 +41,8 @@ const TIERS: { verdict: Verdict; withinMs: number }[] = [
 ];
 
 export const VERDICT_TITLE: Record<Verdict, string> = {
-  perfect: "tam on.",
-  legend: "efsane",
+  perfect: "#kanatlandırır",
+  legend: "#kanatlandırır",
   sharp: "keskin",
   good: "iyi",
   close: "yakın",
